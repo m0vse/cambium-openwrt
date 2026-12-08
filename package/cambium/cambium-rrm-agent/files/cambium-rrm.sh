@@ -285,7 +285,7 @@ rrm_active_scan() { # rrm_active_scan [final]
 }
 
 rrm_measure() {
-	local scan_phy= neighbours= channels= radios due f now tmp
+	local scan_phy= neighbours= channels= radios due f now= tmp
 	mkdir -p "$RRM_OUT"
 	scan_phy=$(rrm_scan_phy) || scan_phy=
 	radios=$(rrm_radios_json "$scan_phy")
@@ -314,9 +314,11 @@ rrm_measure() {
 }$(cat "$f")"
 		done
 	fi
+	# One time for the measurement: the scanning radio's results carry it too.
+	[ -n "$now" ] || now=$(date +%s)
 	tmp=$RRM_OUT/latest.json.$$
 	{
-		printf '{\n  "version": 1,\n  "time": %s,\n' "$(date +%s)"
+		printf '{\n  "version": 1,\n  "time": %s,\n' "$now"
 		printf '  "board": "%s",\n  "hostname": "%s",\n' "$(rrm_json_str "$(board_name)")" \
 			"$(rrm_json_str "$(cat /proc/sys/kernel/hostname 2>/dev/null)")"
 		printf '  "scan_radio": %s,\n' "$([ -n "$scan_phy" ] && printf '"%s"' "$scan_phy" || echo null)"
