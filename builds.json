@@ -1,0 +1,7 @@
+{
+  "updated": "2026-12-09T02:36:02Z",
+  "builds": [
+    {"build_id": "2026.12.08.2", "kind": "snapshot", "families": ["cheetah", "gambit", "jaguar", "miami", "sage", "thor"]},
+    {"build_id": "2026.12.08.1", "kind": "snapshot", "families": ["cheetah", "gambit", "jaguar", "miami", "sage"]}
+  ]
+}
