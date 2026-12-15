@@ -1,0 +1,6 @@
+{
+  "updated": "2026-12-15T17:12:05Z",
+  "builds": [
+    {"build_id": "2026.12.15.0", "kind": "snapshot", "families": ["cheetah", "gambit", "jaguar", "miami", "sage", "thor"]}
+  ]
+}
